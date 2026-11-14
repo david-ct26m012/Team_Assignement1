@@ -18,10 +18,11 @@ Der Safari-Webinspektor zeigte `manifest.webmanifest` im Netzwerkbereich. Die
 zusätzliche Prüfung in Chrome zeigte ein erkanntes Manifest mit
 `display: standalone` und einen aktiven Service Worker für
 `http://localhost:4173/`. Der sichtbare Button „Installieren“ bestätigt die
-Installierbarkeit. Der Lighthouse-Tab enthält in dieser Chrome-Version keine
-eigene PWA-Kategorie; deshalb wurden die PWA-Punkte über Lighthouse und
-„Application“ geprüft. Chrome meldet noch Warnungen zu den SVG-Icons und zur
-fehlenden Manifest-ID. Diese Punkte sollten vor der Abgabe verbessert werden.
+Installierbarkeit. Der Lighthouse-Tab enthält in dieser Chrome-Version keine eigene PWA-Kategorie;
+deshalb wurden die PWA-Punkte über Lighthouse und „Application“ geprüft. Nach
+der Korrektur verwendet das Manifest PNG-Icons und eine explizite Manifest-ID.
+Die geprüfte Konfiguration enthält daher keine der zuvor dokumentierten
+Icon- oder ID-Warnungen mehr.
 
 ## Belege
 
