@@ -8,11 +8,15 @@ import SessionFilter from '@/features/sessions/components/SessionFilter.vue'
 const { sessions, tracks, conference } = useConferenceData()
 
 const LEVELS = ['Einsteiger', 'Fortgeschritten', 'Experte']
+const FORMATS = ['Vortrag', 'Workshop', 'Podium']
 
-const { selectedTrack, selectedDay, selectedLevel, filtered, reset } = useSessionFilter(sessions)
+const { selectedTrack, selectedDay, selectedLevel, selectedFormat, filtered, reset } =
+  useSessionFilter(sessions)
 
 const activeFilterCount = computed(() => {
-  return [selectedTrack.value, selectedDay.value, selectedLevel.value].filter(Boolean).length
+  return [selectedTrack.value, selectedDay.value, selectedLevel.value, selectedFormat.value].filter(
+    Boolean,
+  ).length
 })
 </script>
 
@@ -32,9 +36,11 @@ const activeFilterCount = computed(() => {
       v-model:track="selectedTrack"
       v-model:day="selectedDay"
       v-model:level="selectedLevel"
+      v-model:format="selectedFormat"
       :tracks="tracks"
       :days="conference.dates"
       :levels="LEVELS"
+      :formats="FORMATS"
       @reset="reset"
     />
 
