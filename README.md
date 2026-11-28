@@ -50,7 +50,9 @@ Am meisten überrascht hat mich, dass bereits eine kleine Regeländerung einen e
 
 **ii. Eine konkrete Stelle, an der ich einen AI-Vorschlag abgelehnt habe**
 
-Ich habe einen pauschalen Vorschlag abgelehnt, `no-console` für das gesamte Projekt auszuschalten. Der Auslöser war der vorhandene Build-Token-Prozess: Dort ist eine Konsolenausgabe Teil des manuellen Build-Skripts und sinnvoll. Für Anwendungscode ist dieselbe Regel hingegen ein hilfreicher Schutz gegen Debug-Ausgaben. Deshalb habe ich einen begrenzten Override mit `files: ['scripts/**/*.js']` ergänzt. Der Vorschlag wurde also nicht vollständig verworfen, sondern auf den tatsächlich betroffenen Teil eingegrenzt.
+Ich habe einen pauschalen Vorschlag abgelehnt, `no-console` für das gesamte Projekt auszuschalten. Der Auslöser war der vorhandene Build-Token-Prozess: In `scripts/build-tokens.js` sind Konsolenausgaben Teil des manuellen Skripts und geben während des Builds nachvollziehbare Fortschrittsmeldungen aus. Diese CLI-Ausgaben erfüllen dort einen anderen Zweck als Debug-Ausgaben in Komponenten oder Composables.
+
+Für den Anwendungscode ist die Regel `no-console` deshalb sinnvoll: Sie verhindert, dass versehentlich Debugging-Ausgaben in die Benutzeroberfläche oder den Laufzeitcode gelangen. Statt die Regel komplett abzuschalten, habe ich einen begrenzten Override mit `files: ['scripts/**/*.js']` ergänzt. Der Vorschlag wurde damit nicht pauschal übernommen oder verworfen, sondern gezielt auf den tatsächlich betroffenen Teil eingegrenzt. Diese Entscheidung habe ich manuell geprüft, weil sie den Projektvertrag festlegt und nicht allein nach syntaktischer Korrektheit entschieden werden sollte.
 
 **iii. Wo ich AI künftig bewusst nicht einsetzen würde**
 
