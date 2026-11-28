@@ -9,11 +9,13 @@ Eine moderne Vue 3 + TypeScript Anwendung für die **FrontendNow** Konferenz. Di
 Folge diesen Befehlen, um das Projekt lokal auszuführen:
 
 ### 1. Abhängigkeiten installieren
+
 ```sh
 npm install
 ```
 
 ### 2. Entwicklungs-Server starten
+
 ```sh
 npm run dev
 ```
@@ -40,6 +42,24 @@ Bei den TypeScript-Typdefinitionen in `src/types/conference.ts` würde ich AI nu
 
 ---
 
-### Schlussbemerkung (David Scheu & _Person 2_)
+### Aissa
 
-> _Wird nach dem Cross-Review gemeinsam ergänzt._
+**i. Was hat mich am meisten überrascht?**
+
+Am meisten überrascht hat mich, dass bereits eine kleine Regeländerung einen echten Entwicklungsablauf verändert: Nach dem Entfernen von `--fix` meldete das Gate nicht nur neue Fehler, sondern zeigte auch einen bestehenden berechtigten Sonderfall in `scripts/build-tokens.js` klar an. Das hatte ich beim bloßen Lesen der Konfiguration nicht unmittelbar erwartet. Positiv war, dass der kombinierte Befehl `npm run check` einen einfachen und nachvollziehbaren Prüfschritt bildet. Negativ wäre es gewesen, die bestehende `no-console`-Ausgabe pauschal zu verbieten. Daher habe ich die Ausnahme auf den Skriptordner begrenzt und die Anwendung weiterhin streng geprüft.
+
+**ii. Eine konkrete Stelle, an der ich einen AI-Vorschlag abgelehnt habe**
+
+Ich habe einen pauschalen Vorschlag abgelehnt, `no-console` für das gesamte Projekt auszuschalten. Der Auslöser war der vorhandene Build-Token-Prozess: Dort ist eine Konsolenausgabe Teil des manuellen Build-Skripts und sinnvoll. Für Anwendungscode ist dieselbe Regel hingegen ein hilfreicher Schutz gegen Debug-Ausgaben. Deshalb habe ich einen begrenzten Override mit `files: ['scripts/**/*.js']` ergänzt. Der Vorschlag wurde also nicht vollständig verworfen, sondern auf den tatsächlich betroffenen Teil eingegrenzt.
+
+**iii. Wo ich AI künftig bewusst nicht einsetzen würde**
+
+Ich würde AI nicht allein über Projekt-Sicherheitsstandards oder Ausnahmen von Qualitätsregeln entscheiden lassen. Solche Ausnahmen müssen aus dem Zweck und den bestehenden Abläufen des Projekts begründet werden. Beispielsweise kann `console.log` in einem CLI-Skript sinnvoll sein, in einer Browser-Anwendung aber unerwünscht. Diese Entscheidung habe ich bewusst manuell getroffen. Für die technische Erstvorlage eines Gates und für Wiederholungsaufgaben kann AI aber helfen; die finale Konfiguration, der absichtlich fehlerhafte Test und das Ergebnis müssen weiterhin vom Team geprüft werden.
+
+---
+
+### Schlussbemerkung (David Scheu & Aissa)
+
+Wir stimmen darin überein, dass AI am besten als schneller Entwurfspartner und Prüfhilfe funktioniert, nicht als automatische letzte Instanz. Unterschiedliche Perspektiven bleiben wichtig: David hat den Funktionsumfang durch einen eigenständig geprüften Filter erweitert, während Aissa den Entwicklungsprozess mit einem blockierenden Qualitäts-Gate abgesichert hat; beide Bereiche brauchen deshalb konkrete manuelle Kontrolle.
+
+---
