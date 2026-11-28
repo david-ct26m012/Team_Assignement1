@@ -44,7 +44,7 @@ Dieses Log dokumentiert meinen Anteil als Person 2: die Einrichtung des Lint-Qua
 | **Zweck** | Nachweisen, dass das Qualitaets-Gate einen echten Fehler nicht nur erkennt, sondern den Gesamtcheck abbricht. |
 | **Übernommen** | Die Testvariable wurde in `src/main.ts` temporaer eingefuegt; der anschliessende Befehl wurde unveraendert ausgefuehrt. |
 | **Korrigiert/Abgelehnt** | Die absichtlich fehlerhafte Variable wurde nach dem Nachweis sofort entfernt. Der fehlerhafte Testcode wurde nicht dauerhaft behalten. |
-| **Prüfmethode** | `npm run check` meldete: `src/main.ts:8:7: error eslint(no-unused-vars): Variable 'lintGateTestUnusedVariable' is declared but never used.` Der Lauf endete mit Fehlerstatus und "ERROR: ... exited with 1". Nach Entfernen der Variable lief `npm run check` erneut erfolgreich durch. |
+| **Prüfmethode** | Lokal meldete `npm run check` die ungenutzte Variable `lintGateTestUnusedVariable` mit Fehlerstatus und `exited with 1`; nach Entfernen lief der Check erneut erfolgreich. Auf GitHub wurde der saubere Branch-Commit `36a8eac` in [Actions-Lauf 46153094471](https://github.com/david-ct26m012/Team_Assignement1/actions/runs/46153094471) erfolgreich geprüft. Danach wurde Commit `85a977f` mit der ungenutzten Variable gepusht; [Actions-Lauf 46153208715](https://github.com/david-ct26m012/Team_Assignement1/actions/runs/46153208715) endete nachweislich mit `failure` und blockierte den fehlerhaften Zustand. Die Testvariable wurde anschließend entfernt. |
 
 ---
 

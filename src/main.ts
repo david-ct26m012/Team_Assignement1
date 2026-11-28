@@ -5,7 +5,6 @@ import './styles/tokens.css'
 import './styles/main.css'
 
 const app = createApp(App)
-const githubLintGateTestUnusedVariable = true
 
 app.use(router)
 
