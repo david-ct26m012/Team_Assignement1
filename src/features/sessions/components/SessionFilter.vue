@@ -5,11 +5,13 @@ defineProps<{
   tracks: readonly Track[]
   days: readonly string[]
   levels: readonly string[]
+  formats: readonly string[]
 }>()
-  
+
 const selectedTrack = defineModel<string>('track', { default: '' })
 const selectedDay = defineModel<string>('day', { default: '' })
 const selectedLevel = defineModel<string>('level', { default: '' })
+const selectedFormat = defineModel<string>('format', { default: '' })
 
 defineEmits<{ reset: [] }>()
 
@@ -45,6 +47,14 @@ function formatDay(iso: string) {
       <select id="filter-level" v-model="selectedLevel" class="filter-select">
         <option value="">Alle Level</option>
         <option v-for="l in levels" :key="l" :value="l">{{ l }}</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label" for="filter-format">Format</label>
+      <select id="filter-format" v-model="selectedFormat" class="filter-select">
+        <option value="">Alle Formate</option>
+        <option v-for="f in formats" :key="f" :value="f">{{ f }}</option>
       </select>
     </div>
 
